@@ -1,118 +1,122 @@
+<!-- Lenguaje -->
+[English](README.md) · [Español](README-es.md)
+
 # Spotify Lyrics Overlay
 
-Overlay transparente para Windows que muestra letras de Spotify sincronizadas
-cuando están disponibles. También muestra el nombre de la canción, el progreso
-de reproducción y una onda animada.
+A transparent Windows overlay that displays synchronized Spotify lyrics
+when available. It also shows the song title, playback progress, and an
+animated waveform.
 
-## Requisitos
+## Requirements
 
-- Windows 10 u 11
-- Python 3.10 o posterior
-- Una aplicación de Spotify creada en
+- Windows 10 or 11
+- Python 3.10 or later
+- A Spotify application created in the
   [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)
 
-## Instalación
+## Installation
 
-Abrí PowerShell en la carpeta del proyecto y ejecutá:
+Open PowerShell in the project folder and run:
 
 ```powershell
 py -m venv venv
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\\venv\\Scripts\\python.exe -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Editá `.env` y completá `SPOTIFY_CLIENT_ID` y `SPOTIFY_CLIENT_SECRET` con los
-valores de tu aplicación de Spotify. En la configuración de esa aplicación,
-agregá esta Redirect URI exactamente:
+Edit `.env` and fill in `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` with
+the values from your Spotify application. In that application's settings,
+add this exact Redirect URI:
 
 ```text
 http://127.0.0.1:8888/callback
 ```
 
-La aplicación solicita el permiso `user-read-currently-playing`. La primera
-vez que inicies, Spotify abrirá el navegador para autorizar el acceso.
+The application requests the `user-read-currently-playing` permission. The
+first time you start it, Spotify will open your browser so you can authorize
+access.
 
-## Iniciar
+## Starting the Application
 
-Desde PowerShell, en la carpeta del proyecto:
+From PowerShell, in the project folder:
 
 ```powershell
-.\venv\Scripts\python.exe src\main.py
+.\\venv\\Scripts\\python.exe src\\main.py
 ```
 
-También se puede ejecutar desde Git Bash:
+You can also run it from Git Bash:
 
 ```bash
 bash start.bash
 ```
 
-Dejá Spotify reproduciendo una canción. El overlay se oculta al pausar por
-defecto.
+Keep Spotify playing a song. By default, the overlay is hidden when playback
+is paused.
 
-## Atajos globales
+## Global Shortcuts
 
-| Atajo | Acción |
+| Shortcut | Action |
 |---|---|
-| `CTRL + ALT + LEFT` | Página anterior de letras no sincronizadas |
-| `CTRL + ALT + RIGHT` | Página siguiente de letras no sincronizadas |
-| `CTRL + ALT + UP` | Aumentar tamaño de fuente |
-| `CTRL + ALT + DOWN` | Reducir tamaño de fuente |
-| `CTRL + ALT + O` | Aumentar opacidad |
-| `CTRL + ALT + P` | Reducir opacidad |
-| `CTRL + ALT + W` | Mover el overlay hacia arriba |
-| `CTRL + ALT + S` | Mover el overlay hacia abajo |
-| `CTRL + ALT + A` | Mover el overlay hacia la izquierda |
-| `CTRL + ALT + D` | Mover el overlay hacia la derecha |
-| `CTRL + ALT + Q` | Aumentar ancho |
-| `CTRL + ALT + E` | Reducir ancho |
-| `CTRL + C` | Salir desde la terminal |
+| `CTRL + ALT + LEFT` | Previous page of unsynchronized lyrics |
+| `CTRL + ALT + RIGHT` | Next page of unsynchronized lyrics |
+| `CTRL + ALT + UP` | Increase font size |
+| `CTRL + ALT + DOWN` | Decrease font size |
+| `CTRL + ALT + O` | Increase opacity |
+| `CTRL + ALT + P` | Decrease opacity |
+| `CTRL + ALT + W` | Move the overlay up |
+| `CTRL + ALT + S` | Move the overlay down |
+| `CTRL + ALT + A` | Move the overlay left |
+| `CTRL + ALT + D` | Move the overlay right |
+| `CTRL + ALT + Q` | Increase width |
+| `CTRL + ALT + E` | Decrease width |
+| `CTRL + C` | Exit from the terminal |
 
-Las letras sincronizadas avanzan automáticamente. Las letras sin sincronización
-se muestran en páginas de tres líneas.
+Synchronized lyrics advance automatically. Unsynchronized lyrics are displayed
+in pages of three lines.
 
-## Configuración
+## Configuration
 
-Las preferencias visuales se guardan en `settings.json`.
+Visual preferences are saved in `settings.json`.
 
-| Opción | Descripción |
+| Option | Description |
 |---|---|
-| `opacity` | Opacidad del overlay |
-| `font_size` | Tamaño de letra |
-| `width`, `height` | Dimensiones del overlay en píxeles |
-| `position_x`, `position_y` | Posición del overlay |
-| `monitor` | Índice del monitor donde aparece, empezando por `0` |
-| `hide_when_paused` | Ocultar el overlay cuando Spotify está pausado |
-| `animation` | Activar las transiciones de aparición y ocultación |
-| `show_track_footer` | Mostrar título, artista y progreso |
-| `wave_animation` | Animar la onda de progreso |
-| `lyric_effect` | Efecto para la línea activa: `glow`, `fade` o `none` |
-| `footer_spacing` | Separación entre la letra y el pie de reproducción |
-| `glow_radius` | Radio del brillo de la letra activa |
+| `opacity` | Overlay opacity |
+| `font_size` | Font size |
+| `width`, `height` | Overlay dimensions in pixels |
+| `position_x`, `position_y` | Overlay position |
+| `monitor` | Index of the monitor where the overlay appears, starting at `0` |
+| `hide_when_paused` | Hide the overlay when Spotify is paused |
+| `animation` | Enable show and hide transitions |
+| `show_track_footer` | Show the title, artist, and playback progress |
+| `wave_animation` | Animate the progress waveform |
+| `lyric_effect` | Effect for the active line: `glow`, `fade`, or `none` |
+| `footer_spacing` | Space between the lyrics and the playback footer |
+| `glow_radius` | Glow radius for the active lyric line |
 
-Los atajos de movimiento y tamaño guardan los cambios de posición y ancho.
+The movement and resizing shortcuts save changes to the overlay's position and
+width.
 
-## Letras
+## Lyrics
 
-Las letras se buscan en [LRCLIB](https://lrclib.net/). La disponibilidad y la
-sincronización dependen de que exista una coincidencia para la canción. Cuando
-no hay letras sincronizadas, se intenta mostrar la letra sin sincronización y
-se puede navegar con las flechas.
+Lyrics are retrieved from [LRCLIB](https://lrclib.net/). Availability and
+synchronization depend on whether a match for the song exists. If synchronized
+lyrics are unavailable, the application attempts to display unsynchronized
+lyrics, which you can navigate using the arrow keys.
 
-## Solución de problemas
+## Troubleshooting
 
-- **No aparece el overlay:** verificá que Spotify esté reproduciendo y que las
-  credenciales de `.env` sean válidas.
-- **Error de autenticación o callback:** confirmá que la Redirect URI en
-  Spotify Developer Dashboard coincida exactamente con la de `.env`. Si
-  cambiaste de cuenta o permisos, podés borrar `.spotify_cache` para volver a
-  autorizar.
-- **No aparecen letras:** no todas las canciones están disponibles en LRCLIB;
-  comprobá el título y el artista.
-- **Los atajos no responden:** comprobá que `pynput` esté instalado y que no
-  haya conflictos con otros atajos globales.
+- **The overlay does not appear:** Make sure Spotify is playing and that the
+  credentials in `.env` are valid.
+- **Authentication or callback error:** Make sure the Redirect URI in the
+  Spotify Developer Dashboard matches the one above exactly. If you changed
+  accounts or permissions, you can delete `.spotify_cache` to authorize again.
+- **Lyrics do not appear:** Not every song is available on LRCLIB; check the
+  song title and artist.
+- **Shortcuts do not respond:** Make sure `pynput` is installed and that there
+  are no conflicts with other global shortcuts.
 
-## Seguridad
+## Security
 
-No compartas ni publiques `.env` ni `.spotify_cache`: contienen credenciales o
-datos de autorización. El archivo `.env.example` solo contiene nombres de
-variables y valores de ejemplo.
+Do not share or publish `.env` or `.spotify_cache`: they contain credentials or
+authorization data. The `.env.example` file contains only variable names and
+example values.
