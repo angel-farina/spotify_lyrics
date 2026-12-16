@@ -1,0 +1,17 @@
+{
+    "opacity": 0.92,
+    "font_size": 17,
+    "width": 950,
+    "height": 180,
+    "position_x": 1574,
+    "position_y": 125,
+    "hide_when_paused": true,
+    "animation": true,
+    "show_scrollbar": false,
+    "show_track_footer": true,
+    "wave_animation": true,
+    "lyric_effect": "glow",
+    "footer_spacing": 16,
+    "glow_radius": 18,
+    "monitor": 1
+}

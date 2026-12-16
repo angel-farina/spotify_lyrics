@@ -1,0 +1,5 @@
+spotipy>=2.25.0
+PySide6>=6.8.0
+requests>=2.32.0
+python-dotenv>=1.0.1
+pynput>=1.7.7
